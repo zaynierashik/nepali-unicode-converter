@@ -34,7 +34,7 @@ export function PersonalDictionary({ open, entries, onClose, onAdd, onRemove }: 
         </div>
         <form className="dictionary-form" onSubmit={submit}>
           <label>
-            Roman word
+            Roman Word
             <input value={roman} onChange={(event) => setRoman(event.target.value)} placeholder="example" />
           </label>
           <label>
@@ -42,8 +42,7 @@ export function PersonalDictionary({ open, entries, onClose, onAdd, onRemove }: 
             <input value={unicode} onChange={(event) => setUnicode(event.target.value)} placeholder="उदाहरण" />
           </label>
           <button className="primary-button" type="submit" disabled={!roman.trim() || !unicode.trim()}>
-            <i className="bx bx-plus" aria-hidden="true"></i>
-            Add word
+            ADD
           </button>
         </form>
         <div className="dictionary-list">
@@ -52,7 +51,7 @@ export function PersonalDictionary({ open, entries, onClose, onAdd, onRemove }: 
           ) : Object.entries(entries).map(([key, value]) => (
             <div className="dictionary-entry" key={key}>
               <span><strong>{key}</strong> <i className="bx bx-right-arrow-alt" aria-hidden="true"></i> {value}</span>
-              <button className="icon-button small" type="button" onClick={() => onRemove(key)} aria-label={`Remove ${key}`}>
+              <button className="icon-button trash-button small" type="button" onClick={() => onRemove(key)} aria-label={`Remove ${key}`}>
                 <i className="bx bx-trash" aria-hidden="true"></i>
               </button>
             </div>

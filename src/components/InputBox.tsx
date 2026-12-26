@@ -18,18 +18,16 @@ export function InputBox({ value, onChange, onClear, onPaste }: InputBoxProps) {
         <div className="card-actions">
           <button className="text-button" type="button" onClick={onPaste}>
             <i className="bx bx-paste" aria-hidden="true"></i>
-            Paste
           </button>
-          <button className="text-button" type="button" onClick={onClear} disabled={!value}>
+          <button className="text-button trash-button" type="button" onClick={onClear} disabled={!value}>
             <i className="bx bx-trash" aria-hidden="true"></i>
-            Clear
           </button>
         </div>
       </div>
       <label className="sr-only" htmlFor="input-text">Enter Romanized Nepali, Nepali Unicode, or English</label>
       <textarea
         id="input-text"
-        className="text-area input-area"
+        className="text-area input-area font-medium"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder="Type here... e.g. mero naam ram ho"

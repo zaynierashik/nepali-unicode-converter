@@ -18,11 +18,11 @@ export function Header({ theme, onToggleTheme, onToggleSettings }: HeaderProps) 
           </span>
         </a>
         <div className="header-actions">
-          <button className="icon-button" type="button" onClick={onToggleSettings} aria-label="Open personal dictionary">
-            <i className="bx bx-cog" aria-hidden="true"></i>
-          </button>
           <button className="icon-button" type="button" onClick={onToggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}>
             <i className={theme === 'light' ? 'bx bx-moon' : 'bx bx-sun'} aria-hidden="true"></i>
+          </button>
+          <button className="icon-button" type="button" onClick={onToggleSettings} aria-label="Open personal dictionary">
+            <i className="bx bx-cog" aria-hidden="true"></i>
           </button>
         </div>
       </div>

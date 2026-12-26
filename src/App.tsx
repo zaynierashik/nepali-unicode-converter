@@ -4,7 +4,6 @@ import './App.css'
 import { Header } from './components/Header'
 import { InputBox } from './components/InputBox'
 import { OutputBox } from './components/OutputBox'
-import { Footer } from './components/Footer'
 import { PersonalDictionary } from './components/PersonalDictionary'
 import { useTheme } from './hooks/useTheme'
 import { useConverter } from './hooks/useConverter'
@@ -72,18 +71,17 @@ function App() {
     <div className="app-shell">
       <Header theme={theme} onToggleTheme={toggleTheme} onToggleSettings={() => setSettingsOpen(true)} />
       <main className="main-content">
-        <section className="intro" aria-labelledby="page-title">
-          <span className="eyebrow text-xs font-medium">NEPALI UNICODE CONVERTER</span>
-          <h1 className="m-0 text-4xl font-medium leading-[1.05] tracking-tight sm:text-3xl lg:text-4xl" id="page-title">
+        {/* <section className="intro" aria-labelledby="page-title">
+          <h1 className="m-0 text-3xl font-medium leading-[1.05] tracking-tight sm:text-2xl" id="page-title">
             Type naturally. <span className="text-[var(--green)]">Write in Nepali.</span>
           </h1>
-          <p className="text-sm leading-7 sm:text-sm">Convert Romanized English letters into Nepali Unicode instantly, while keeping English words and Nepali text together.</p>
+          <p className="text-xs leading-7">Convert Romanized English letters into Nepali Unicode instantly, while keeping English words and Nepali text together.</p>
           <div className="example-pills" aria-label="Typing examples">
             <button className="text-xs" type="button" onClick={() => setInput('mero naam ram ho')}>mero naam ram ho</button>
             <button className="text-xs" type="button" onClick={() => setInput('Hello sathi, k xa?')}>Hello sathi, k xa?</button>
             <button className="text-xs" type="button" onClick={() => setInput('आज weather ramro xa')}>आज weather ramro xa</button>
           </div>
-        </section>
+        </section> */}
 
         <div className="editors">
           <InputBox value={input} onChange={setInput} onClear={handleClear} onPaste={() => void handlePaste()} />
@@ -96,7 +94,6 @@ function App() {
           />
         </div>
       </main>
-      <Footer />
       <PersonalDictionary
         open={settingsOpen}
         entries={personalDictionary}

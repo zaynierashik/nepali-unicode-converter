@@ -30,7 +30,7 @@ export function OutputBox({ value, onChange, onCopy, onDownload, copied }: Outpu
       <label className="sr-only" htmlFor="output-text">Converted Nepali Unicode text</label>
       <textarea
         id="output-text"
-        className="text-area output-area"
+        className="text-area output-area font-medium"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder="Your Nepali Unicode text will appear here..."
