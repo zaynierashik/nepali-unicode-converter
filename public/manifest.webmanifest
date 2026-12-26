@@ -1,0 +1,9 @@
+{
+  "name": "Nepali Unicode",
+  "short_name": "Nepali Unicode",
+  "description": "A private, local Romanized Nepali to Unicode converter.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7faf8",
+  "theme_color": "#18824d"
+}

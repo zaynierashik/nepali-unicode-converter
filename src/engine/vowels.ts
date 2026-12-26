@@ -1,0 +1,15 @@
+export const VOWELS: Record<string, { independent: string; matra: string }> = {
+  aa: { independent: 'आ', matra: 'ा' },
+  ai: { independent: 'ऐ', matra: 'ै' },
+  au: { independent: 'औ', matra: 'ौ' },
+  ii: { independent: 'ई', matra: 'ी' },
+  uu: { independent: 'ऊ', matra: 'ू' },
+  ah: { independent: 'अः', matra: 'ः' },
+  am: { independent: 'अं', matra: 'ं' },
+  ch: { independent: 'च', matra: '' },
+  i: { independent: 'इ', matra: 'ि' },
+  u: { independent: 'उ', matra: 'ु' },
+  e: { independent: 'ए', matra: 'े' },
+  o: { independent: 'ओ', matra: 'ो' },
+  a: { independent: 'अ', matra: '' },
+}
