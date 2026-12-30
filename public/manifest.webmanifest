@@ -4,6 +4,6 @@
   "description": "A private, local Romanized Nepali to Unicode converter.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f7faf8",
-  "theme_color": "#18824d"
+  "background_color": "#F8F9FA",
+  "theme_color": "#171717"
 }

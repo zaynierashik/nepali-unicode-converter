@@ -25,8 +25,7 @@ export function PersonalDictionary({ open, entries, onClose, onAdd, onRemove }: 
       <aside className="settings-panel" role="dialog" aria-modal="true" aria-labelledby="dictionary-title" onMouseDown={(event) => event.stopPropagation()}>
         <div className="settings-heading">
           <div>
-            <h2 id="dictionary-title">Personal Dictionary</h2>
-            <p>Add preferred Roman to Nepali words.</p>
+            <h2 id="dictionary-title" className="text-sm uppercase">Personal Dictionary</h2>
           </div>
           <button className="icon-button" type="button" onClick={onClose} aria-label="Close settings">
             <i className="bx bx-x" aria-hidden="true"></i>
@@ -50,8 +49,8 @@ export function PersonalDictionary({ open, entries, onClose, onAdd, onRemove }: 
             <p className="empty-dictionary">No personal words yet.</p>
           ) : Object.entries(entries).map(([key, value]) => (
             <div className="dictionary-entry" key={key}>
-              <span><strong>{key}</strong> <i className="bx bx-right-arrow-alt" aria-hidden="true"></i> {value}</span>
-              <button className="icon-button trash-button small" type="button" onClick={() => onRemove(key)} aria-label={`Remove ${key}`}>
+              <span>{key}<i className="bx bx-right-arrow-alt" aria-hidden="true"></i> {value}</span>
+              <button className="icon-button trash-button" type="button" onClick={() => onRemove(key)} aria-label={`Remove ${key}`}>
                 <i className="bx bx-trash" aria-hidden="true"></i>
               </button>
             </div>

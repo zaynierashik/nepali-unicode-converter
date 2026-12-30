@@ -7,23 +7,25 @@ interface OutputBoxProps {
 }
 
 export function OutputBox({ value, onChange, onCopy, onDownload, copied }: OutputBoxProps) {
-  const characterCount = Array.from(value).length
-  const wordCount = value.trim() ? value.trim().split(/\s+/).length : 0
-
   return (
     <section className="editor-card" aria-labelledby="output-title">
       <div className="card-heading">
         <div>
-          <h2 id="output-title">Nepali Unicode</h2>
+          <h2 id="output-title" className="uppercase">Nepali Unicode</h2>
         </div>
         <div className="card-actions">
-          <button className="text-button" type="button" onClick={onCopy} disabled={!value}>
+          <button
+            className="icon-button"
+            type="button"
+            onClick={onCopy}
+            disabled={!value}
+            aria-label={copied ? 'Copied to clipboard' : 'Copy text'}
+            title={copied ? 'Copied' : 'Copy text'}
+          >
             <i className={copied ? 'bx bx-check' : 'bx bx-copy'} aria-hidden="true"></i>
-            {copied ? 'Copied' : 'Copy Text'}
           </button>
-          <button className="text-button" type="button" onClick={onDownload} disabled={!value}>
+          <button className="icon-button" type="button" onClick={onDownload} disabled={!value} aria-label="Download text" title="Download">
             <i className="bx bx-download" aria-hidden="true"></i>
-            Download
           </button>
         </div>
       </div>
@@ -34,11 +36,8 @@ export function OutputBox({ value, onChange, onCopy, onDownload, copied }: Outpu
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder="Your Nepali Unicode text will appear here..."
+        readOnly
       />
-      <div className="card-footer">
-        <span>{characterCount} characters</span>
-        <span>{wordCount} words</span>
-      </div>
     </section>
   )
 }

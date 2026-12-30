@@ -6,20 +6,17 @@ interface InputBoxProps {
 }
 
 export function InputBox({ value, onChange, onClear, onPaste }: InputBoxProps) {
-  const characterCount = Array.from(value).length
-  const wordCount = value.trim() ? value.trim().split(/\s+/).length : 0
-
   return (
     <section className="editor-card" aria-labelledby="input-title">
       <div className="card-heading">
         <div>
-          <h2 id="input-title">Type Romanized Nepali</h2>
+          <h2 id="input-title" className="uppercase">Type Romanized Nepali</h2>
         </div>
         <div className="card-actions">
-          <button className="text-button" type="button" onClick={onPaste}>
+          <button className="icon-button" type="button" onClick={onPaste} aria-label="Paste from clipboard" title="Paste">
             <i className="bx bx-paste" aria-hidden="true"></i>
           </button>
-          <button className="text-button trash-button" type="button" onClick={onClear} disabled={!value}>
+          <button className="icon-button trash-button" type="button" onClick={onClear} disabled={!value} aria-label="Clear input" title="Clear input">
             <i className="bx bx-trash" aria-hidden="true"></i>
           </button>
         </div>
@@ -27,16 +24,12 @@ export function InputBox({ value, onChange, onClear, onPaste }: InputBoxProps) {
       <label className="sr-only" htmlFor="input-text">Enter Romanized Nepali, Nepali Unicode, or English</label>
       <textarea
         id="input-text"
-        className="text-area input-area font-medium"
+        className="text-area input-area"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         placeholder="Type here... e.g. mero naam ram ho"
         spellCheck={false}
       />
-      <div className="card-footer">
-        <span>{characterCount} characters</span>
-        <span>{wordCount} words</span>
-      </div>
     </section>
   )
 }
