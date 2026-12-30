@@ -1,8 +1,9 @@
 import type { Theme } from '../types'
+import type { MouseEvent } from 'react'
 
 interface HeaderProps {
   theme: Theme
-  onToggleTheme: () => void
+  onToggleTheme: (event: MouseEvent<HTMLButtonElement>) => void
   onToggleSettings: () => void
 }
 

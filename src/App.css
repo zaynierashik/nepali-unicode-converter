@@ -1,7 +1,7 @@
 @layer components {
 :root {
   --bg: #F8F9FA;
-  --surface:  #F7F7F7;
+  --surface: #FFFFFF;
   --surface-soft: #F0F0F0;
   --surface-hover: #EAEAEA;
 
@@ -33,6 +33,45 @@
   --accent-contrast: #171717;
 
   --shadow: 0 14px 38px rgba(0, 0, 0, 0.35);
+}
+
+::view-transition-old(root) {
+  animation: none;
+  z-index: 0;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-circle-reveal 1500ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-origin-x) var(--theme-origin-y));
+  }
+  to {
+    clip-path: circle(var(--theme-reveal-radius) at var(--theme-origin-x) var(--theme-origin-y));
+  }
+}
+
+.theme-ripple-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: var(--bg);
+  will-change: clip-path, opacity;
+}
+
+.theme-transition-fallback,
+.theme-transition-fallback * {
+  transition: background-color 1500ms ease, color 1500ms ease, border-color 1500ms ease, box-shadow 1500ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }
 
 .app-shell {
